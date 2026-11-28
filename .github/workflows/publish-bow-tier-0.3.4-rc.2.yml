@@ -1,0 +1,65 @@
+name: Publish Bow Tier Progression 0.3.4-rc.2
+on:
+  workflow_dispatch:
+    inputs:
+      publish_curseforge:
+        description: Also submit to CurseForge using the author API token
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: bow-tier-progression-0.3.4-rc.2
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v0.3.4-rc.2
+      SOURCE_COMMIT: 5ef0868f81025425a8330cdbb96058b01181a21a
+      JAR: bow-tier-progression-0.3.4-rc.2.jar
+      SHA256: 3f44a0c59aaf50a071331a72327fb5f99bb0c2dafa2b3559b6bdbf560623baf1
+    steps:
+      - name: Verify release asset
+        run: |
+          gh api "repos/$GH_REPO/contents/$JAR?ref=release-assets/0.3.4-rc.2" \
+            --header 'Accept: application/vnd.github.raw+json' > "$JAR"
+          printf '%s  %s\n' "$SHA256" "$JAR" | sha256sum --check
+      - name: Publish GitHub prerelease
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            mkdir existing
+            gh release download "$TAG" --pattern "$JAR" --dir existing
+            cmp "$JAR" "existing/$JAR"
+          else
+            gh release create "$TAG" "$JAR" --target "$SOURCE_COMMIT" --prerelease \
+              --title 'Bow Tier Progression 0.3.4-rc.2 — Fabric 26.3' \
+              --notes 'Fixes world creation on Minecraft 26.3 by correcting the recipe category for copper, iron, golden, and diamond arrows.'
+          fi
+      - name: Submit CurseForge beta
+        if: inputs.publish_curseforge
+        env:
+          CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
+        run: |
+          if [[ -z "$CURSEFORGE_UPLOAD_TOKEN" ]]; then
+            echo 'The CurseForge author upload token is missing.' >&2
+            exit 1
+          fi
+          base=https://minecraft.curseforge.com/api
+          versions=$(curl --silent --show-error --fail-with-body \
+            --header "X-Api-Token: $CURSEFORGE_UPLOAD_TOKEN" "$base/game/versions")
+          ids=$(jq -ce '[.[] | select(.name == "26.3" or .name == "Fabric") | .id] | if length == 2 then . else error("Expected unique Minecraft 26.3 and Fabric IDs") end' <<< "$versions")
+          metadata=$(jq -nc --argjson versions "$ids" '{
+            displayName: "Bow Tier Progression 0.3.4-rc.2 — Fabric 26.3",
+            changelog: "Fixes world creation by correcting the recipe category for copper, iron, golden, and diamond arrows.",
+            changelogType: "text",
+            gameVersions: $versions,
+            releaseType: "beta",
+            relations: {projects: [{slug: "fabric-api", type: "requiredDependency"}]}
+          }')
+          curl --silent --show-error --fail-with-body \
+            --header "X-Api-Token: $CURSEFORGE_UPLOAD_TOKEN" \
+            --form-string "metadata=$metadata" --form "file=@$JAR" \
+            "$base/projects/1769087/upload-file"
