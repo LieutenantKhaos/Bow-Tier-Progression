@@ -2,7 +2,7 @@ name: Publish Bow Tier Progression 0.3.4-rc.2
 on:
   push:
     branches: [release-assets/0.3.4-rc.2]
-    paths: [bow-tier-progression-0.3.4-rc.2.jar]
+    paths: [bow-tier-progression-0.3.4-rc.2.jar, .github/workflows/publish-bow-tier-0.3.4-rc.2.yml]
   workflow_dispatch:
     inputs:
       publish_curseforge:
@@ -27,8 +27,9 @@ jobs:
     steps:
       - name: Verify release asset
         run: |
-          gh api "repos/$GH_REPO/contents/$JAR?ref=release-assets/0.3.4-rc.2" \
-            --header 'Accept: application/vnd.github.raw+json' > "$JAR"
+          set -o pipefail
+          gh api "repos/$GH_REPO/git/blobs/71cf3359de93320c02d00217c1437c9aa36415ac" \
+            --jq .content | base64 --decode > "$JAR"
           printf '%s  %s\n' "$SHA256" "$JAR" | sha256sum --check
       - name: Publish GitHub prerelease
         run: |
