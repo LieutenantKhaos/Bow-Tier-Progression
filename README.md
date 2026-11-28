@@ -5,12 +5,10 @@ and tiered Skeleton equipment. The mod ID is `vanilla_bow_tiers`.
 
 [CurseForge files](https://www.curseforge.com/minecraft/mc-mods/bow-tier-progression/files) · [GitHub releases](https://github.com/LieutenantKhaos/Bow-Tier-Progression/releases) · [26.2 branch](/LieutenantKhaos/Bow-Tier-Progression/tree/main)
 
-## Install
+## Requirements
 
 Use Java 25, Minecraft 26.3, Fabric Loader 0.20.1 or later, and
-Fabric API 0.165.0+26.3. Replace the previous Bow Tier Progression JAR
-with bow-tier-progression-0.3.4-rc.2.jar in your mods folder.
-Install one version on both client and server.
+Fabric API 0.165.0+26.3. Required on both client and server.
 
 Enderite Mod is optional. Enderite arrow smithing loads only when it is installed.
 Enable the desired VBT compatibility packs in Minecraft's resource-pack screen,
