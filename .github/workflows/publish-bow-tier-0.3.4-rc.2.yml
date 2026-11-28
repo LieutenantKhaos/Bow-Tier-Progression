@@ -43,7 +43,7 @@ jobs:
               --notes 'Fixes world creation on Minecraft 26.3 by correcting the recipe category for copper, iron, golden, and diamond arrows.'
           fi
       - name: Submit CurseForge beta
-        if: inputs.publish_curseforge || github.event.head_commit.message == 'Submit Bow Tier Progression 0.3.4-rc.2 to CurseForge'
+        if: inputs.publish_curseforge || github.event.head_commit.message == 'Retry CurseForge upload using named version metadata'
         env:
           CURSEFORGE_UPLOAD_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN || secrets.CHATGPT }}
         run: |
@@ -52,14 +52,11 @@ jobs:
             exit 1
           fi
           base=https://minecraft.curseforge.com/api
-          versions=$(curl --silent --show-error --fail-with-body \
-            --header "X-Api-Token: $CURSEFORGE_UPLOAD_TOKEN" "$base/game/versions")
-          ids=$(jq -ce '[.[] | select(.name == "26.3" or .name == "Fabric") | .id] | if length == 2 then . else error("Expected unique Minecraft 26.3 and Fabric IDs") end' <<< "$versions")
-          metadata=$(jq -nc --argjson versions "$ids" '{
+          metadata=$(jq -nc '{
             displayName: "Bow Tier Progression 0.3.4-rc.2 — Fabric 26.3",
             changelog: "Fixes world creation by correcting the recipe category for copper, iron, golden, and diamond arrows.",
             changelogType: "text",
-            gameVersions: $versions,
+            gameVersionNames: ["26.3", "Fabric"],
             releaseType: "beta",
             relations: {projects: [{slug: "fabric-api", type: "requiredDependency"}]}
           }')
