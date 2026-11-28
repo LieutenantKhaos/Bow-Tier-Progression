@@ -1,28 +1,21 @@
 # Bow Tier Progression — Fabric, Minecraft 26.2
 
-Version: 0.3.3-rc.4
-
-The project is now named **Bow Tier Progression**. The internal mod ID
-`vanilla_bow_tiers`, registry IDs, asset namespace, and Java packages are
-retained so existing worlds, items, resource packs, and mod dependencies
-remain compatible.
-
-Source: https://github.com/LieutenantKhaos/Bow-Tier-Progression
-
 Adds vanilla-style material tiers for bows and arrows, Sharpshooter I–IV,
-and optional built-in Bray/Enderite and Even Better Enchants resource packs.
+and tiered Skeleton equipment. The mod ID is `vanilla_bow_tiers`.
+
+[CurseForge files](https://www.curseforge.com/minecraft/mc-mods/bow-tier-progression/files) · [GitHub releases](https://github.com/LieutenantKhaos/Bow-Tier-Progression/releases) · [26.3 branch](/LieutenantKhaos/Bow-Tier-Progression/tree/minecraft-26.3)
 
 ## Install
 
 Use Java 25, Minecraft 26.2, Fabric Loader 0.19.3 or later, and
 Fabric API 0.156.0+26.2. Replace the previous Bow Tier Progression JAR
 with bow-tier-progression-0.3.3-rc.4.jar in your mods folder.
-Do not leave two versions installed together.
+Install one version on both client and server.
 
 Enderite Mod is optional. Enderite arrow smithing loads only when it is installed.
 Enable the desired VBT compatibility packs in Minecraft's resource-pack screen,
 above the resource packs they adapt. Those packs require the corresponding
-original resource pack/mod. Standalone compatibility ZIPs are not needed.
+original resource pack/mod.
 
 ## Bow stats
 
@@ -72,6 +65,4 @@ Other systems: `./gradlew build`
 
 Output: `build/libs/bow-tier-progression-0.3.3-rc.4.jar`.
 
-See CHANGELOG.txt for the fixes and VALIDATION.txt for the checks and limits
-of this release. In-game behavior and resource-pack appearance still require
-manual playtesting, especially with other mods enabled.
+See [CHANGELOG.txt](CHANGELOG.txt) and [VALIDATION.txt](VALIDATION.txt).
