@@ -1,18 +1,13 @@
 {
   "pack": {
     "description": "Bow Tier Progression - Bray + Enderite compatibility",
-    "pack_format": 97,
-    "supported_formats": {
-      "min_inclusive": 97,
-      "max_inclusive": 97
-    },
     "min_format": [
-      97,
-      1
+      104,
+      0
     ],
     "max_format": [
-      97,
-      1
+      104,
+      0
     ]
   }
 }

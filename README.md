@@ -1,4 +1,4 @@
-# Bow Tier Progression — Fabric, Minecraft 26.3
+# Bow Tier Progression — Fabric, Minecraft 26.4
 
 Adds vanilla-style material tiers for bows and arrows, Sharpshooter I–IV,
 and tiered Skeleton equipment. The mod ID is `vanilla_bow_tiers`.
@@ -7,8 +7,8 @@ and tiered Skeleton equipment. The mod ID is `vanilla_bow_tiers`.
 
 ## Requirements
 
-Use Java 25, Minecraft 26.3, Fabric Loader 0.20.1 or later, and
-Fabric API 0.165.0+26.3. Required on both client and server.
+Use Java 25, Minecraft 26.4, Fabric Loader 0.20.1 or later, and
+Fabric API 0.169.4+26.4. Required on both client and server.
 
 Enderite Mod is optional. Enderite arrow smithing loads only when it is installed.
 Enable the desired VBT compatibility packs in Minecraft's resource-pack screen,
@@ -61,6 +61,6 @@ Java 25 and Gradle 9.6.0; Fabric Loom is pinned to 1.17.21.
 Windows: `gradlew.bat build`
 Other systems: `./gradlew build`
 
-Output: `build/libs/bow-tier-progression-0.3.4-rc.2.jar`.
+Output: `build/libs/bow-tier-progression-0.3.4-rc.3.jar`.
 
 See [CHANGELOG.txt](CHANGELOG.txt) and [VALIDATION.txt](VALIDATION.txt).
